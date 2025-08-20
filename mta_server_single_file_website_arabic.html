@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>سيرفر MTA — موقع رسمي</title>
+  <meta name="description" content="الموقع الرسمي لسيرفر MTA:SA — معلومات، إنضمام، متجر وديسكورد" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1226;      /* خلفية داكنة */
+      --card:#171a35;     /* كارد */
+      --brand:#6c7bff;    /* لون رئيسي */
+      --accent:#19e3a1;   /* لون ثانوي */
+      --text:#e8ebff;     /* نص فاتح */
+      --muted:#9aa3c7;    /* نص ثانوي */
+      --danger:#ff6b6b;   /* أخطاء */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:"Tajawal", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(108,123,255,.2), transparent 60%),
+                  radial-gradient(900px 500px at -10% 20%, rgba(25,227,161,.12), transparent 50%), var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin-inline:auto; padding: 24px}
+    header{position:sticky; top:0; z-index:10; backdrop-filter: blur(10px); background: rgba(15,18,38,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.5px}
+    .brand .logo{width:36px; height:36px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--accent)); box-shadow:0 8px 24px rgba(108,123,255,.35)}
+    .brand span{font-size:1.1rem}
+    .nav a.btn{padding:.7rem 1rem; border-radius:14px; border:1px solid rgba(255,255,255,.12); background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); transition: .2s ease; font-weight:600}
+    .nav a.btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.25)}
+    .primary{background: linear-gradient(180deg, rgba(108,123,255,.35), rgba(108,123,255,.2)); border-color: rgba(108,123,255,.5)}
+    .hero{display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center; padding: 48px 0}
+    .hero h1{font-size: clamp(28px, 4.5vw, 54px); margin:0 0 12px; line-height:1.15}
+    .hero p{color:var(--muted); margin:0 0 20px; font-size: clamp(16px, 2.2vw, 20px)}
+    .hero .card{background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:18px;}
+    .stack{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{border-radius:999px; border:1px solid rgba(255,255,255,.14); padding:.45rem .75rem; font-size:.92rem; color:var(--muted)}
+    .cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+    .cta .btn-lg{padding: .9rem 1.15rem; border-radius:16px; border:1px solid rgba(255,255,255,.14); font-weight:700}
+    .cta .join{background: linear-gradient(135deg, var(--brand), var(--accent)); color:#0a0f1f}
+
+    .panel{display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin-top: 18px}
+    .tile{background: var(--card); border:1px solid rgba(255,255,255,.06); border-radius:18px; padding:16px}
+    .tile h3{margin:0 0 6px}
+    .muted{color:var(--muted)}
+
+    section{padding: 30px 0}
+    .section-title{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+
+    .grid-3{display:grid; grid-template-columns: repeat(3,1fr); gap:16px}
+    .grid-2{display:grid; grid-template-columns: repeat(2,1fr); gap:16px}
+
+    .card{background: var(--card); border:1px solid rgba(255,255,255,.06); border-radius:18px; padding:16px}
+
+    .stat{display:flex; align-items:center; justify-content:space-between}
+    .stat b{font-size:1.3rem}
+
+    .ipbox{display:flex; gap:8px; align-items:center; background: rgba(255,255,255,.04); border:1px dashed rgba(255,255,255,.18); border-radius:14px; padding:10px}
+    .ipbox code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; letter-spacing:.5px}
+
+    .players ul{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+    .pill{display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08)}
+
+    footer{padding:24px 0 40px; color:var(--muted)}
+
+    .note{font-size:.9rem; color:var(--muted)}
+
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr;}
+      .panel{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <div class="logo">M</div>
+        <span id="serverName">اسم السيرفر</span>
+      </a>
+      <nav class="stack">
+        <a class="btn" href="#features">المميزات</a>
+        <a class="btn" href="#status">الحالة</a>
+        <a class="btn" href="#shop">المتجر</a>
+        <a class="btn primary" id="discordLink" target="_blank" rel="noopener">دخول الديسكورد</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <div class="wrap hero">
+    <div>
+      <div class="stack" style="margin-bottom:10px">
+        <span class="chip">MTA:SA</span>
+        <span class="chip">مجانًا للّعب</span>
+        <span class="chip">سيرفر عربي</span>
+      </div>
+      <h1>مرحبا بك في <span id="serverName2">اسم السيرفر</span> 👋</h1>
+      <p>
+        عِش تجربة لعب جماعية ممتعة على سان أندرياس مع فعاليات يومية، أنظمة إقتصاد متوازنة،
+        ومجتمع محترم. إنضم الآن وابدأ مغامرتك!
+      </p>
+
+      <div class="card" style="margin:16px 0">
+        <div class="ipbox">
+          <code id="ipText">IP: 123.123.123.123:22003</code>
+          <span style="flex:1"></span>
+          <button class="btn" id="copyBtn" title="نسخ IP" style="padding:.5rem .8rem; border-radius:10px; border:1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); font-weight:700">نسخ</button>
+        </div>
+        <div class="cta">
+          <a id="joinBtn" class="btn-lg join" href="mta://123.123.123.123:22003">انضم الآن</a>
+          <a class="btn-lg" href="#howto" style="background:rgba(255,255,255,.05)">طريقة الدخول</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="tile">
+          <div class="stat"><span class="muted">اللاعبون المتصلون</span><b id="onlineCount">—</b></div>
+        </div>
+        <div class="tile">
+          <div class="stat"><span class="muted">أعلى وقت لعب</span><b id="topPlaytime">—</b></div>
+        </div>
+        <div class="tile">
+          <div class="stat"><span class="muted">حالة السيرفر</span><b id="serverStatus">—</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mock image / illustration -->
+    <div class="card" style="min-height:320px; display:grid; place-items:center; text-align:center">
+      <div>
+        <div style="font-size:44px; margin-bottom:8px">🚗💨</div>
+        <div class="muted">صورة أو بنر للسيرفر ضعها هنا (1280×720)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== Features ====== -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>مميزات السيرفر</h2>
+        <span class="note">قابلة للتخصيص من الكود</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>أنظمة ملتي بلاير متقدمة</h3>
+          <p class="muted">سباقات، مهمات، وظائف، منافسات يومية وجوائز موسمية.</p>
+        </div>
+        <div class="card">
+          <h3>إقتصاد متوازن</h3>
+          <p class="muted">لا تحتاج للدفع للفوز؛ كل شيء قابل للتحقيق باللعب.</p>
+        </div>
+        <div class="card">
+          <h3>حماية ومكافحة الغش</h3>
+          <p class="muted">نظام رصد فوري وتقارير داخل اللعبة مع طاقم دعم متفاعل.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Status / Players ====== -->
+  <section id="status">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>حالة السيرفر واللاعبين</h2>
+        <span class="note">يمكن ربطها بواجهة API لاحقًا</span>
+      </div>
+      <div class="grid-2">
+        <div class="card players">
+          <h3 style="margin-top:0">اللاعبون المتصلون الآن</h3>
+          <ul id="playersList">
+            <li class="pill"><span class="muted">— لا يوجد بيانات حالياً —</span><span></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">إحصائيات سريعة</h3>
+          <div class="pill"><span>أطول جلسة اليوم</span><b id="todayLongest">—</b></div>
+          <div class="pill"><span>متوسط البينق</span><b id="avgPing">—</b></div>
+          <div class="pill"><span>عدد الحسابات</span><b id="accountsCount">—</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Shop ====== -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>المتجر</h2>
+        <span class="note">أمثلة — اربط بوابة دفع لاحقًا</span>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>VIP أسبوع</h3>
+          <p class="muted">صلاحيات أساسية + /vipcar</p>
+          <div class="stat"><b>3.99$</b><a class="btn" href="#">شراء</a></div>
+        </div>
+        <div class="card">
+          <h3>VIP شهر</h3>
+          <p class="muted">كل مزايا الأسبوع + لقب ذهبي</p>
+          <div class="stat"><b>9.99$</b><a class="btn" href="#">شراء</a></div>
+        </div>
+        <div class="card">
+          <h3>Coins 1000</h3>
+          <p class="muted">لشراء سكنات وسيارات مميزة</p>
+          <div class="stat"><b>7.99$</b><a class="btn" href="#">شراء</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== How to join ====== -->
+  <section id="howto">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>طريقة الدخول للسيرفر</h2>
+      </div>
+      <ol class="card" style="line-height:1.9">
+        <li>نزّل <b>MTA:SA</b> من الموقع الرسمي وثبّته.</li>
+        <li>افتح اللعبة ثم من <b>Quick Connect</b> ضع الـ IP الخاص بنا.</li>
+        <li>أو ببساطة اضغط زر <b>انضم الآن</b> أعلى الصفحة.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    <div class="wrap">
+      <div class="grid-3">
+        <div>
+          <div class="brand"><div class="logo">M</div><span id="serverName3">اسم السيرفر</span></div>
+          <p class="muted">© <span id="year"></span> جميع الحقوق محفوظة.</p>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <div class="stack" style="margin-top:8px">
+            <a class="btn" href="#features">المميزات</a>
+            <a class="btn" href="#status">الحالة</a>
+            <a class="btn" href="#shop">المتجر</a>
+          </div>
+        </div>
+        <div>
+          <h4>تواصل</h4>
+          <p class="muted">للدعم الفني والتبليغات يرجى استخدام قناة التذاكر في الديسكورد.</p>
+          <a id="discordLink2" class="btn primary" target="_blank" rel="noopener">خادم الديسكورد</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== إعدادات قابلة للتعديل ======
+    const CONFIG = {
+      name: "اسم السيرفر",                         // اسم السيرفر
+      ip: "123.123.123.123:22003",                 // IP:PORT
+      discord: "https://discord.gg/your-invite",   // رابط الديسكورد
+      api: {
+        // مثال لنقطة نهاية (Endpoint) تُعيد JSON من سكربت بالسيرفر أو من خادم الويب
+        // players: "/api/players.json",
+        // stats: "/api/stats.json"
+      }
+    };
+
+    // ====== تهيئة عناصر الواجهة ======
+    const byId = (id) => document.getElementById(id);
+    byId('serverName').textContent = CONFIG.name;
+    byId('serverName2').textContent = CONFIG.name;
+    byId('serverName3').textContent = CONFIG.name;
+    byId('ipText').textContent = `IP: ${CONFIG.ip}`;
+    byId('joinBtn').href = `mta://${CONFIG.ip}`;
+    byId('discordLink').href = CONFIG.discord;
+    byId('discordLink2').href = CONFIG.discord;
+    byId('year').textContent = new Date().getFullYear();
+
+    // نسخ الIP
+    byId('copyBtn').addEventListener('click', async () => {
+      try{ await navigator.clipboard.writeText(CONFIG.ip); 
+        byId('copyBtn').textContent = '✓ نُسِخ';
+        setTimeout(()=>byId('copyBtn').textContent='نسخ', 1500);
+      }catch(e){ alert('لم نتمكن من النسخ، انسخ يدويًا: '+CONFIG.ip); }
+    });
+
+    // ====== جلب بيانات اللاعبين/الإحصائيات (اختياري) ======
+    async function hydrate(){
+      // بيانات افتراضية في حال لا يوجد API بعد
+      const fallbackPlayers = [
+        {name:'PlayerAhmed', ping: 52, playtime:'3h 22m'},
+        {name:'Noura', ping: 61, playtime:'1h 10m'},
+        {name:'xMo7', ping: 88, playtime:'54m'}
+      ];
+      const fallbackStats = {online: fallbackPlayers.length, topPlaytime:'3h 22m', status:'Online', todayLongest:'2h 11m', avgPing:'67 ms', accounts: '12,430'};
+
+      // حاول قراءة من API إن تم تفعيله
+      let players = null, stats = null;
+      try{
+        if(CONFIG.api.players){
+          const r = await fetch(CONFIG.api.players, {cache:'no-cache'});
+          if(r.ok) players = await r.json();
+        }
+        if(CONFIG.api.stats){
+          const r2 = await fetch(CONFIG.api.stats, {cache:'no-cache'});
+          if(r2.ok) stats = await r2.json();
+        }
+      }catch(err){/* تجاهل واستخدم الافتراضي */}
+
+      players = Array.isArray(players) && players.length ? players : fallbackPlayers;
+      stats = stats || fallbackStats;
+
+      // املأ الواجهة
+      byId('onlineCount').textContent = stats.online ?? players.length;
+      byId('topPlaytime').textContent = stats.topPlaytime;
+      byId('serverStatus').textContent = stats.status;
+      byId('todayLongest').textContent = stats.todayLongest;
+      byId('avgPing').textContent = stats.avgPing;
+      byId('accountsCount').textContent = stats.accounts;
+
+      const list = byId('playersList');
+      list.innerHTML = '';
+      players.forEach(p => {
+        const li = document.createElement('li');
+        li.className = 'pill';
+        li.innerHTML = `<span>${p.name}</span><span class="muted">${p.playtime ?? ''} · ${p.ping ?? '--'} ms</span>`;
+        list.appendChild(li);
+      });
+    }
+    hydrate();
+  </script>
+
+  <!--
+  =============================
+  تعليمات التخصيص السريع:
+  1) غير اسم السيرفر و الIP و رابط الديسكورد من كائن CONFIG أعلى السكربت.
+  2) لو عندك سكربت يخرج بيانات JSON (من موارد MTA أو PHP)، فعل روابط CONFIG.api
+     مثال شكل /api/players.json:
+     [ {"name":"Player1","ping":50,"playtime":"2h 10m"}, {"name":"..."} ]
+     مثال شكل /api/stats.json:
+     {"online":23,"topPlaytime":"5h 2m","status":"Online","todayLongest":"3h 18m","avgPing":"72 ms","accounts":"15,021"}
+  3) غير الألوان من :root إن رغبت.
+  4) ارفع الملف كما هو إلى الاستضافة (public_html) وسيعمل مباشرة.
+  =============================
+  -->
+</body>
+</html>
